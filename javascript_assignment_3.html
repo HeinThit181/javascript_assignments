@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monster Selector</title>
+</head>
+<body>
+
+<h3>Monster Detail</h3>
+
+<label for="monster-list">Select Monster:</label>
+<select id="monster-list"></select>
+
+<table>
+  <tr><th>ID</th><td id="td-monster-id"></td></tr>
+  <tr><th>Name</th><td id="td-monster-name"></td></tr>
+  <tr><th>HP</th><td id="td-monster-hp"></td></tr>
+  <tr><th>EXP</th><td id="td-monster-exp"></td></tr>
+</table>
+
+<script>
+const monsters = [
+  {id:1, name:"Fire Dragon", hp:150, exp:85},
+  {id:2, name:"Ice Wolf", hp:75, exp:45},
+  {id:3, name:"Shadow Goblin", hp:40, exp:25},
+  {id:4, name:"Lightning Phoenix", hp:200, exp:120},
+  {id:5, name:"Earth Golem", hp:180, exp:95},
+  {id:6, name:"Poison Spider", hp:60, exp:35},
+  {id:7, name:"Wind Eagle", hp:90, exp:55},
+  {id:8, name:"Dark Skeleton", hp:65, exp:40},
+  {id:9, name:"Crystal Unicorn", hp:120, exp:75},
+  {id:10, name:"Lava Titan", hp:250, exp:150}
+];
+
+const select = document.getElementById("monster-list");
+const tdId = document.getElementById("td-monster-id");
+const tdName = document.getElementById("td-monster-name");
+const tdHp = document.getElementById("td-monster-hp");
+const tdExp = document.getElementById("td-monster-exp");
+
+// Initialize dropdown with default "-" and monster names
+select.innerHTML = `<option value="-">-</option>` + 
+  monsters.map(m => `<option value="${m.name}">${m.name}</option>`).join("");
+
+// Update table when selection changes
+select.addEventListener("change", () => {
+  const monster = monsters.find(m => m.name === select.value);
+  tdId.textContent = monster ? monster.id : "";
+  tdName.textContent = monster ? monster.name : "";
+  tdHp.textContent = monster ? monster.hp : "";
+  tdExp.textContent = monster ? monster.exp : "";
+});
+
+// Clear table initially
+tdId.textContent = tdName.textContent = tdHp.textContent = tdExp.textContent = "";
+</script>
+
+</body>
+</html>
